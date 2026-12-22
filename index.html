@@ -5,24 +5,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUMERA — Marketplace Jasa</title>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(124, 58, 237, 0.2); }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f6f4fb; color: #181425; padding-bottom: 96px; }
-    header { background: #5b21b6; color: #fff; padding: 24px 18px; text-align: center; border-radius: 0 0 22px 22px; }
-    header h1 { margin: 0; font-size: 28px; }
-    header p { margin: 6px 0 0; font-size: 14px; }
-    .wrap { max-width: 820px; margin: 16px auto; padding: 0 14px; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; }
-    .chip { border: 1px solid #c4b5fd; background: #fff; color: #5b21b6; padding: 10px 14px; border-radius: 999px; font-weight: bold; cursor: pointer; }
-    .chip.active { background: #5b21b6; color: #fff; }
-    .card { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
-    .card h3 { margin: 6px 0; }
-    .price { font-weight: bold; color: #5b21b6; margin: 8px 0 12px; }
-    .btn { border: none; border-radius: 10px; padding: 11px 14px; font-weight: bold; cursor: pointer; margin-right: 8px; }
-    .btn-add { background: #7c3aed; color: #fff; }
-    .btn-info { background: #ede9fe; color: #5b21b6; }
-    .bar { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #181425; color: #fff; padding: 14px 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; }
-    .bar button { background: #22c55e; color: #082412; border: none; padding: 10px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-    #boxDetail { display: none; background: #fff; border: 2px solid #7c3aed; border-radius: 16px; padding: 16px; margin-top: 12px; }
+    :root {
+      --bg: #f6f4fb;
+      --card: #ffffff;
+      --primary: #5b21b6;
+      --primary-2: #7c3aed;
+      --text: #181425;
+      --muted: #645f75;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+
+    header {
+      background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      color: #fff; padding: 24px 18px 22px; text-align: center;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
+    header p { margin: 6px 0 0; opacity: 0.92; font-size: 14px; }
+
+    .container { max-width: 860px; margin: 18px auto; padding: 0 16px; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid #ddd6fe; background: #fff; color: var(--primary);
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: bold;
+      white-space: nowrap; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .chip:active { transform: scale(0.94); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border-radius: 18px; padding: 14px;
+      box-shadow: 0 8px 24px rgba(24, 20, 37, 0.06);
+      border: 1px solid #ede9fe; transition: transform 0.12s ease; cursor: pointer;
+    }
+    .card:active { transform: scale(0.97); }
+    .thumb {
+      width: 100%; height: 145px; object-fit: cover; border-radius: 13px;
+      margin-bottom: 10px; display: block; background: #ede9fe;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: bold;
+      background: #f3e8ff; color: var(--primary); padding: 4px 10px; border-radius: 999px;
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 18px; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+    .price { font-weight: bold; color: var(--primary); font-size: 15px; margin-bottom: 10px; }
+
+    .row { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      flex: 1; border: none; border-radius: 11px; padding: 10px 12px;
+      font-size: 13px; font-weight: bold; cursor: pointer; transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.94); }
+    .btn-primary { background: var(--primary-2); color: #fff; }
+    .btn-soft { background: #f3e8ff; color: var(--primary); }
+    .qty-btn {
+      width: 34px; height: 34px; border: none; border-radius: 9px;
+      background: #ede9fe; color: var(--primary); font-weight: bold; font-size: 16px; cursor: pointer;
+    }
+    .qty-btn:active { transform: scale(0.92); }
+    .qty-num { min-width: 22px; text-align: center; font-weight: bold; font-size: 14px; }
+
+    .cart-bar {
+      position: fixed; left: 14px; right: 14px; bottom: 14px;
+      max-width: 832px; margin: 0 auto;
+      background: #181425; color: #fff; border-radius: 18px;
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22); gap: 10px;
+    }
+    .cart-actions { display: flex; gap: 8px; }
+    .clear-btn {
+      background: #312b45; color: #fff; border: none; border-radius: 12px;
+      padding: 10px 12px; font-weight: bold; cursor: pointer; font-size: 12px;
+    }
+    .wa-btn {
+      background: #22c55e; color: #0b2814; border: none; border-radius: 12px;
+      padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.52);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 18px; max-width: 420px; width: 100%;
+    }
+    .modal h3 { margin: 8px 0 6px; }
+    .modal ul { margin: 8px 0 14px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .close-btn { background: #ece9f6; color: var(--text); }
   </style>
 </head>
 <body>
@@ -31,112 +105,195 @@
     <p>Marketplace Jasa — Kelompok NPD</p>
   </header>
 
-  <div class="wrap">
-    <div class="chips">
-      <button type="button" class="chip active" data-cat="all">Semua</button>
-      <button type="button" class="chip" data-cat="Desain">Desain</button>
-      <button type="button" class="chip" data-cat="Video">Video</button>
-      <button type="button" class="chip" data-cat="Marketing">Marketing</button>
+  <main class="container">
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">Semua</button>
+      <button class="chip" data-cat="Desain">Desain &amp; Konten</button>
+      <button class="chip" data-cat="Video">Dokumentasi &amp; Video</button>
+      <button class="chip" data-cat="Marketing">Digital Marketing</button>
     </div>
 
-    <div id="list"></div>
+    <div class="grid" id="grid"></div>
+  </main>
 
-    <div id="boxDetail">
-      <strong id="dTitle"></strong>
-      <p id="dDesc"></p>
-      <button type="button" class="btn btn-info" id="dClose">Tutup</button>
+  <div class="cart-bar">
+    <div>
+      <div id="cartCount" style="font-weight:bold;font-size:14px;">0 jasa dipilih</div>
+      <div id="cartTotal" style="font-size:12px;opacity:0.8;">Estimasi: Rp0</div>
+    </div>
+    <div class="cart-actions">
+      <button class="clear-btn" id="clearBtn" type="button">Reset</button>
+      <button class="wa-btn" id="waBtn" type="button">Pesan di WA</button>
     </div>
   </div>
 
-  <div class="bar">
-    <div>
-      <div id="sumCount">0 dipilih</div>
-      <div id="sumPrice" style="font-size:12px;">Rp0</div>
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <img class="thumb" id="mImg" src="" alt="" />
+      <span class="badge" id="mCat"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc" style="color:#645f75;font-size:14px;margin:0;"></p>
+      <ul id="mFeatures"></ul>
+      <div class="row">
+        <button class="btn close-btn" id="closeModal" type="button">Tutup</button>
+        <button class="btn btn-primary" id="modalAdd" type="button">+ Tambah</button>
+      </div>
     </div>
-    <button type="button" id="btnReset">Reset</button>
   </div>
 
   <script>
-    const items = [
-      { id: 1, cat: "Desain", title: "Desain & Konten", price: 75000, desc: "Feed Instagram, Reels, dan identitas visual siap pakai." },
-      { id: 2, cat: "Video", title: "Dokumentasi & Video", price: 120000, desc: "Editing video pendek dan produksi konten kampanye." },
-      { id: 3, cat: "Marketing", title: "Digital Marketing", price: 90000, desc: "Riset produk, copywriting, dan optimasi katalog." }
+    const WA_NUMBER = "6287777260406";
+
+    const svgImg = (title, c1, c2, tag) =>
+      "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="360" rx="24" fill="url(#g)"/>
+          <circle cx="515" cy="70" r="95" fill="rgba(255,255,255,0.14)"/>
+          <circle cx="85" cy="310" r="110" fill="rgba(255,255,255,0.10)"/>
+          <rect x="36" y="38" width="160" height="36" rx="18" fill="rgba(255,255,255,0.22)"/>
+          <text x="116" y="62" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${tag}</text>
+          <text x="36" y="210" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="bold">${title}</text>
+          <text x="36" y="255" fill="rgba(255,255,255,0.88)" font-family="Arial,sans-serif" font-size="20">LUMERA • Kelompok NPD</text>
+        </svg>
+      `);
+
+    const services = [
+      {
+        id: 1, cat: "Desain", badge: "Desain & Konten",
+        title: "Feed & Reels Kit", price: 75000,
+        img: svgImg("Feed & Reels Kit", "#5b21b6", "#a855f7", "DESIGN"),
+        desc: "Paket desain feed Instagram, cover Reels, dan identitas visual siap pakai.",
+        features: ["6 desain feed + 3 cover Reels", "Revisi 2x", "Pengerjaan 1-2 hari"]
+      },
+      {
+        id: 2, cat: "Video", badge: "Dokumentasi & Video",
+        title: "Editing Video Kampanye", price: 120000,
+        img: svgImg("Video Kampanye", "#312e81", "#6366f1", "VIDEO"),
+        desc: "Editing video pendek vertikal dengan caption, transisi, dan musik.",
+        features: ["Durasi maksimal 60 detik", "Format TikTok/Reels/Shorts", "Revisi 2x"]
+      },
+      {
+        id: 3, cat: "Marketing", badge: "Digital Marketing",
+        title: "Optimasi Katalog & Copy", price: 90000,
+        img: svgImg("Katalog & Copy", "#6d28d9", "#ec4899", "MARKETING"),
+        desc: "Riset kata kunci, penulisan caption jualan, dan tata letak katalog.",
+        features: ["10 template caption", "Audit singkat profil", "Rekomendasi jadwal posting"]
+      }
     ];
-    let cat = "all";
-    let counts = {};
 
-    function rupiah(n) { return "Rp" + n.toLocaleString("id-ID"); }
+    let activeCat = "all";
+    let cart = {};
+    let activeService = null;
 
-    function render() {
-      const el = document.getElementById("list");
-      el.innerHTML = "";
-      items.filter(i => cat === "all" || i.cat === cat).forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>${item.cat}</div>
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-          <div class="price">${rupiah(item.price)}</div>
+    const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const list = activeCat === "all" ? services : services.filter(s => s.cat === activeCat);
+      grid.innerHTML = list.map(s => {
+        const qty = cart[s.id] || 0;
+        return `
+          <div class="card" onclick="openModal(${s.id})">
+            <img class="thumb" src="${s.img}" alt="${s.title}" />
+            <span class="badge">${s.badge}</span>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="price">${rupiah(s.price)}</div>
+            <div class="row" onclick="event.stopPropagation()">
+              <button class="btn btn-soft" onclick="openModal(${s.id})">Detail</button>
+              ${qty > 0 ? `
+                <button class="qty-btn" onclick="changeQty(${s.id}, -1)">-</button>
+                <span class="qty-num">${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${s.id}, 1)">+</button>
+              ` : `
+                <button class="btn btn-primary" onclick="changeQty(${s.id}, 1)">+ Pilih</button>
+              `}
+            </div>
+          </div>
         `;
-        const bAdd = document.createElement("button");
-        bAdd.type = "button";
-        bAdd.className = "btn btn-add";
-        bAdd.textContent = "Pilih (" + (counts[item.id] || 0) + ")";
-        bAdd.addEventListener("click", () => {
-          counts[item.id] = (counts[item.id] || 0) + 1;
-          render();
-          updateBar();
-        });
-
-        const bInfo = document.createElement("button");
-        bInfo.type = "button";
-        bInfo.className = "btn btn-info";
-        bInfo.textContent = "Detail";
-        bInfo.addEventListener("click", () => {
-          document.getElementById("dTitle").textContent = item.title + " — " + rupiah(item.price);
-          document.getElementById("dDesc").textContent = item.desc;
-          document.getElementById("boxDetail").style.display = "block";
-        });
-
-        card.appendChild(bAdd);
-        card.appendChild(bInfo);
-        el.appendChild(card);
-      });
+      }).join("");
     }
 
-    function updateBar() {
-      let totalQty = 0, totalPrice = 0;
-      items.forEach(i => {
-        const q = counts[i.id] || 0;
-        totalQty += q;
-        totalPrice += q * i.price;
-      });
-      document.getElementById("sumCount").textContent = totalQty + " dipilih";
-      document.getElementById("sumPrice").textContent = rupiah(totalPrice);
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateCart();
+      renderGrid();
     }
+
+    function updateCart() {
+      let count = 0;
+      let total = 0;
+      for (const s of services) {
+        const q = cart[s.id] || 0;
+        count += q;
+        total += q * s.price;
+      }
+      document.getElementById("cartCount").textContent = `${count} jasa dipilih`;
+      document.getElementById("cartTotal").textContent = `Estimasi: ${rupiah(total)}`;
+    }
+
+    function openModal(id) {
+      const s = services.find(x => x.id === id);
+      if (!s) return;
+      activeService = s;
+      document.getElementById("mImg").src = s.img;
+      document.getElementById("mImg").alt = s.title;
+      document.getElementById("mCat").textContent = s.badge;
+      document.getElementById("mTitle").textContent = s.title;
+      document.getElementById("mDesc").textContent = s.desc;
+      document.getElementById("mFeatures").innerHTML = s.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("modalBg").classList.add("show");
+    }
+
+    document.getElementById("closeModal").onclick = () => document.getElementById("modalBg").classList.remove("show");
+    document.getElementById("modalBg").onclick = (e) => {
+      if (e.target.id === "modalBg") e.target.classList.remove("show");
+    };
+    document.getElementById("modalAdd").onclick = () => {
+      if (activeService) changeQty(activeService.id, 1);
+      document.getElementById("modalBg").classList.remove("show");
+    };
+
+    document.getElementById("clearBtn").onclick = () => {
+      cart = {};
+      updateCart();
+      renderGrid();
+    };
 
     document.querySelectorAll(".chip").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.onclick = () => {
         document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        cat = btn.dataset.cat;
-        render();
-      });
+        activeCat = btn.dataset.cat;
+        renderGrid();
+      };
     });
 
-    document.getElementById("dClose").addEventListener("click", () => {
-      document.getElementById("boxDetail").style.display = "none";
-    });
+    document.getElementById("waBtn").onclick = () => {
+      const items = services.filter(s => (cart[s.id] || 0) > 0);
+      if (items.length === 0) {
+        alert("Tap '+ Pilih' dulu pada minimal 1 jasa.");
+        return;
+      }
+      const ringkasan = items.map((s, i) => {
+        const q = cart[s.id];
+        return `${i + 1}. ${s.title} x${q} (${rupiah(s.price * q)})`;
+      }).join("%0A");
+      const total = rupiah(items.reduce((sum, s) => sum + s.price * cart[s.id], 0));
+      const text = `Halo LUMERA (Kelompok NPD), saya mau pesan:%0A${ringkasan}%0AEstimasi: ${total}`;
+      window.open(`https://wa.me/6287777260406?text=${text}`, "_blank");
+    };
 
-    document.getElementById("btnReset").addEventListener("click", () => {
-      counts = {};
-      render();
-      updateBar();
-    });
-
-    render();
-    updateBar();
+    renderGrid();
+    updateCart();
   </script>
 </body>
 </html>

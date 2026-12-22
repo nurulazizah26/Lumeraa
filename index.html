@@ -3,32 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMERA — Marketplace Jasa</title>
+  <title>LUMERA — Makeup Artist &amp; Bridal</title>
   <style>
     :root {
-      --bg: #f6f4fb;
+      --bg: #fdf7f8;
       --card: #ffffff;
-      --primary: #5b21b6;
-      --primary-2: #7c3aed;
-      --text: #181425;
-      --muted: #645f75;
+      --primary: #6d2846;
+      --primary-2: #a44a6b;
+      --accent: #d4a373;
+      --text: #2a1820;
+      --muted: #7a5c68;
+      --soft: #fae8ee;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); padding-bottom: 104px; }
 
     header {
-      background: linear-gradient(135deg, #4c1d95, #7c3aed);
-      color: #fff; padding: 24px 18px 22px; text-align: center;
-      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      background: linear-gradient(135deg, #4a182d, #9d4365 65%, #c98a78);
+      color: #fff; padding: 26px 18px 24px; text-align: center;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 28px rgba(109, 40, 70, 0.18);
     }
-    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
-    header p { margin: 6px 0 0; opacity: 0.92; font-size: 14px; }
+    .kicker { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.9; }
+    header h1 { margin: 6px 0 0; font-size: 32px; letter-spacing: 2px; font-weight: normal; }
+    header p { margin: 6px 0 0; font-family: Arial, sans-serif; opacity: 0.92; font-size: 13.5px; }
 
-    .container { max-width: 860px; margin: 18px auto; padding: 0 16px; }
+    .container { max-width: 860px; margin: 18px auto; padding: 0 16px; font-family: Arial, sans-serif; }
 
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .chip {
-      border: 1px solid #ddd6fe; background: #fff; color: var(--primary);
+      border: 1px solid #ecd0da; background: #fff; color: var(--primary);
       padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: bold;
       white-space: nowrap; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease;
     }
@@ -37,34 +41,34 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card); border-radius: 18px; padding: 14px;
-      box-shadow: 0 8px 24px rgba(24, 20, 37, 0.06);
-      border: 1px solid #ede9fe; transition: transform 0.12s ease; cursor: pointer;
+      background: var(--card); border-radius: 20px; padding: 14px;
+      box-shadow: 0 8px 24px rgba(74, 24, 45, 0.07);
+      border: 1px solid #f4dce4; transition: transform 0.12s ease; cursor: pointer;
     }
     .card:active { transform: scale(0.97); }
     .thumb {
-      width: 100%; height: 145px; object-fit: cover; border-radius: 13px;
-      margin-bottom: 10px; display: block; background: #ede9fe;
+      width: 100%; height: 150px; object-fit: cover; border-radius: 14px;
+      margin-bottom: 10px; display: block; background: var(--soft);
     }
     .badge {
       display: inline-block; font-size: 11px; font-weight: bold;
-      background: #f3e8ff; color: var(--primary); padding: 4px 10px; border-radius: 999px;
+      background: var(--soft); color: var(--primary); padding: 4px 10px; border-radius: 999px;
     }
-    .card h3 { margin: 8px 0 6px; font-size: 18px; }
+    .card h3 { margin: 8px 0 6px; font-family: Georgia, serif; font-size: 18px; font-weight: normal; color: var(--text); }
     .card p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
     .price { font-weight: bold; color: var(--primary); font-size: 15px; margin-bottom: 10px; }
 
     .row { display: flex; gap: 8px; align-items: center; }
     .btn {
-      flex: 1; border: none; border-radius: 11px; padding: 10px 12px;
+      flex: 1; border: none; border-radius: 12px; padding: 10px 12px;
       font-size: 13px; font-weight: bold; cursor: pointer; transition: transform 0.1s ease;
     }
     .btn:active { transform: scale(0.94); }
-    .btn-primary { background: var(--primary-2); color: #fff; }
-    .btn-soft { background: #f3e8ff; color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--primary); }
     .qty-btn {
-      width: 34px; height: 34px; border: none; border-radius: 9px;
-      background: #ede9fe; color: var(--primary); font-weight: bold; font-size: 16px; cursor: pointer;
+      width: 34px; height: 34px; border: none; border-radius: 10px;
+      background: var(--soft); color: var(--primary); font-weight: bold; font-size: 16px; cursor: pointer;
     }
     .qty-btn:active { transform: scale(0.92); }
     .qty-num { min-width: 22px; text-align: center; font-weight: bold; font-size: 14px; }
@@ -72,46 +76,49 @@
     .cart-bar {
       position: fixed; left: 14px; right: 14px; bottom: 14px;
       max-width: 832px; margin: 0 auto;
-      background: #181425; color: #fff; border-radius: 18px;
+      background: #2b131d; color: #fff; border-radius: 20px;
       padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.22); gap: 10px;
+      box-shadow: 0 12px 30px rgba(43, 19, 29, 0.28); gap: 10px;
+      border: 1px solid rgba(212, 163, 115, 0.35);
     }
     .cart-actions { display: flex; gap: 8px; align-items: center; }
     .clear-btn {
-      background: #312b45; color: #fff; border: none; border-radius: 12px;
+      background: #472231; color: #fff; border: none; border-radius: 12px;
       padding: 10px 12px; font-weight: bold; cursor: pointer; font-size: 12px;
     }
     .wa-btn {
-      background: #22c55e; color: #0b2814; border: none; border-radius: 12px;
+      background: #25d366; color: #092614; border: none; border-radius: 12px;
       padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      white-space: nowrap;
     }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.52);
+      position: fixed; inset: 0; background: rgba(43, 19, 29, 0.56);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-bg.show { display: flex; }
     .modal {
-      background: #fff; border-radius: 20px; padding: 18px; max-width: 420px; width: 100%;
+      background: #fff; border-radius: 22px; padding: 18px; max-width: 420px; width: 100%;
     }
-    .modal h3 { margin: 8px 0 6px; }
+    .modal h3 { margin: 8px 0 6px; font-family: Georgia, serif; font-weight: normal; }
     .modal ul { margin: 8px 0 14px; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .close-btn { background: #ece9f6; color: var(--text); }
+    .close-btn { background: var(--soft); color: var(--text); }
   </style>
 </head>
 <body>
   <header>
+    <div class="kicker">Atelier Kecantikan &amp; Bridal</div>
     <h1>LUMERA</h1>
-    <p>Marketplace Jasa — Kelompok NPD</p>
+    <p>Makeup Artist • Wisuda • Akad &amp; Resepsi — Kelompok NPD</p>
   </header>
 
   <main class="container">
     <div class="chips" id="chips">
-      <button class="chip active" data-cat="all" type="button">Semua</button>
-      <button class="chip" data-cat="Desain" type="button">Desain &amp; Konten</button>
-      <button class="chip" data-cat="Video" type="button">Dokumentasi &amp; Video</button>
-      <button class="chip" data-cat="Marketing" type="button">Digital Marketing</button>
+      <button class="chip active" data-cat="all" type="button">Semua Paket</button>
+      <button class="chip" data-cat="Wisuda" type="button">Wisuda &amp; Graduation</button>
+      <button class="chip" data-cat="Bridal" type="button">Akad &amp; Pengantin</button>
+      <button class="chip" data-cat="Party" type="button">Party &amp; Photoshoot</button>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -119,12 +126,12 @@
 
   <div class="cart-bar">
     <div>
-      <div id="cartCount" style="font-weight:bold;font-size:14px;">0 jasa dipilih</div>
-      <div id="cartTotal" style="font-size:12px;opacity:0.8;">Estimasi: Rp0</div>
+      <div id="cartCount" style="font-weight:bold;font-size:14px;">0 paket dipilih</div>
+      <div id="cartTotal" style="font-size:12px;opacity:0.85;">Estimasi: Rp0</div>
     </div>
     <div class="cart-actions">
       <button class="clear-btn" id="clearBtn" type="button">Reset</button>
-      <a class="wa-btn" id="waBtn" href="https://wa.me/6287777260406?text=Halo%20LUMERA%20(Kelompok%20NPD)%2C%20saya%20mau%20tanya%20info%20jasa." target="_blank" rel="noopener">Chat WA</a>
+      <a class="wa-btn" id="waBtn" href="https://wa.me/6287777260406?text=Halo%20LUMERA%20MUA%20(Kelompok%20NPD)%2C%20saya%20mau%20tanya%20jadwal%20%26%20pricelist%20makeup." target="_blank" rel="noopener">Chat WA</a>
     </div>
   </div>
 
@@ -133,11 +140,11 @@
       <img class="thumb" id="mImg" src="" alt="" />
       <span class="badge" id="mCat"></span>
       <h3 id="mTitle"></h3>
-      <p id="mDesc" style="color:#645f75;font-size:14px;margin:0;"></p>
+      <p id="mDesc" style="color:#7a5c68;font-size:14px;margin:0;"></p>
       <ul id="mFeatures"></ul>
       <div class="row">
         <button class="btn close-btn" id="closeModal" type="button">Tutup</button>
-        <button class="btn btn-primary" id="modalAdd" type="button">+ Tambah</button>
+        <button class="btn btn-primary" id="modalAdd" type="button">+ Booking</button>
       </div>
     </div>
   </div>
@@ -145,7 +152,7 @@
   <script>
     const WA_NUMBER = "6287777260406";
 
-    const svgImg = (title, c1, c2, tag) =>
+    const muaImg = (title, c1, c2, tag) =>
       "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
           <defs>
@@ -154,37 +161,38 @@
               <stop offset="100%" stop-color="${c2}"/>
             </linearGradient>
           </defs>
-          <rect width="600" height="360" rx="24" fill="url(#g)"/>
-          <circle cx="515" cy="70" r="95" fill="rgba(255,255,255,0.14)"/>
-          <circle cx="85" cy="310" r="110" fill="rgba(255,255,255,0.10)"/>
-          <rect x="36" y="38" width="160" height="36" rx="18" fill="rgba(255,255,255,0.22)"/>
-          <text x="116" y="62" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${tag}</text>
-          <text x="36" y="210" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="bold">${title}</text>
-          <text x="36" y="255" fill="rgba(255,255,255,0.88)" font-family="Arial,sans-serif" font-size="20">LUMERA • Kelompok NPD</text>
+          <rect width="600" height="360" rx="26" fill="url(#g)"/>
+          <circle cx="505" cy="78" r="105" fill="rgba(255,240,245,0.16)"/>
+          <circle cx="95" cy="300" r="115" fill="rgba(255,220,232,0.12)"/>
+          <rect x="36" y="36" width="176" height="34" rx="17" fill="rgba(255,255,255,0.22)"/>
+          <text x="124" y="59" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">${tag}</text>
+          <text x="36" y="206" fill="#fff" font-family="Georgia,serif" font-size="38">${title}</text>
+          <line x1="36" y1="226" x2="170" y2="226" stroke="#f5d0c5" stroke-width="2.5"/>
+          <text x="36" y="264" fill="rgba(255,255,255,0.92)" font-family="Arial,sans-serif" font-size="19">LUMERA MUA • Soft Glam &amp; Flawless</text>
         </svg>
       `);
 
     const services = [
       {
-        id: 1, cat: "Desain", badge: "Desain & Konten",
-        title: "Feed & Reels Kit", price: 75000,
-        img: svgImg("Feed & Reels Kit", "#5b21b6", "#a855f7", "DESIGN"),
-        desc: "Paket desain feed Instagram, cover Reels, dan identitas visual siap pakai.",
-        features: ["6 desain feed + 3 cover Reels", "Revisi 2x", "Pengerjaan 1-2 hari"]
+        id: 1, cat: "Wisuda", badge: "Wisuda & Graduation",
+        title: "Soft Glam Wisuda", price: 250000,
+        img: muaImg("Soft Glam Wisuda", "#6d2846", "#c97b96", "GRADUATION"),
+        desc: "Base tahan lama, complexion satin-glow, bulu mata natural, dan touch-up lip kit.",
+        features: ["Prep & skin tint/foundation tahan seharian", "Free bulu mata atas & bawah", "Hairdo / styling hijab rapi"]
       },
       {
-        id: 2, cat: "Video", badge: "Dokumentasi & Video",
-        title: "Editing Video Kampanye", price: 120000,
-        img: svgImg("Video Kampanye", "#312e81", "#6366f1", "VIDEO"),
-        desc: "Editing video pendek vertikal dengan caption, transisi, dan musik.",
-        features: ["Durasi maksimal 60 detik", "Format TikTok/Reels/Shorts", "Revisi 2x"]
+        id: 2, cat: "Bridal", badge: "Akad & Pengantin",
+        title: "Bridal Flawless Look", price: 850000,
+        img: muaImg("Bridal Flawless", "#4a182d", "#b56576", "BRIDAL"),
+        desc: "Riasan pengantin detail dengan ketahanan ekstra untuk akad, resepsi, dan sesi foto.",
+        features: ["Konsultasi look & tone kulit", "Softlens & nail press-on opsional", "Aksesori veil / melati sintetis"]
       },
       {
-        id: 3, cat: "Marketing", badge: "Digital Marketing",
-        title: "Optimasi Katalog & Copy", price: 90000,
-        img: svgImg("Katalog & Copy", "#6d28d9", "#ec4899", "MARKETING"),
-        desc: "Riset kata kunci, penulisan caption jualan, dan tata letak katalog.",
-        features: ["10 template caption", "Audit singkat profil", "Rekomendasi jadwal posting"]
+        id: 3, cat: "Party", badge: "Party & Photoshoot",
+        title: "Editorial & Bridesmaid", price: 200000,
+        img: muaImg("Editorial Glam", "#7a3854", "#d49a89", "EDITORIAL"),
+        desc: "Cocok untuk engagement, kondangan, bridesmaid, atau konten photoshoot studio.",
+        features: ["Look disesuaikan outfit & lighting", "Finishing dewy atau velvet matte", "Bisa home service"]
       }
     ];
 
@@ -198,7 +206,7 @@
       const waBtn = document.getElementById("waBtn");
       const items = services.filter(s => (cart[s.id] || 0) > 0);
       if (items.length === 0) {
-        waBtn.href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("Halo LUMERA (Kelompok NPD), saya mau tanya info jasa.");
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("Halo LUMERA MUA (Kelompok NPD), saya mau tanya jadwal & pricelist makeup.");
         return;
       }
       const lines = items.map((s, i) => {
@@ -206,7 +214,7 @@
         return `${i + 1}. ${s.title} x${q} (${rupiah(s.price * q)})`;
       });
       const total = rupiah(items.reduce((sum, s) => sum + s.price * cart[s.id], 0));
-      const msg = `Halo LUMERA (Kelompok NPD), saya ingin konsultasi/order:\n${lines.join("\n")}\nEstimasi: ${total}`;
+      const msg = `Halo LUMERA MUA (Kelompok NPD), saya mau booking/tanya:\n${lines.join("\n")}\nEstimasi: ${total}`;
       waBtn.href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(msg);
     }
 
@@ -229,7 +237,7 @@
                 <span class="qty-num">${qty}</span>
                 <button class="qty-btn" type="button" onclick="changeQty(${s.id}, 1)">+</button>
               ` : `
-                <button class="btn btn-primary" type="button" onclick="changeQty(${s.id}, 1)">+ Pilih</button>
+                <button class="btn btn-primary" type="button" onclick="changeQty(${s.id}, 1)">+ Booking</button>
               `}
             </div>
           </div>
@@ -253,7 +261,7 @@
         count += q;
         total += q * s.price;
       }
-      document.getElementById("cartCount").textContent = `${count} jasa dipilih`;
+      document.getElementById("cartCount").textContent = `${count} paket dipilih`;
       document.getElementById("cartTotal").textContent = `Estimasi: ${rupiah(total)}`;
       updateWaLink();
     }

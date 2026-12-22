@@ -76,7 +76,7 @@
       padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 12px 30px rgba(0,0,0,0.22); gap: 10px;
     }
-    .cart-actions { display: flex; gap: 8px; }
+    .cart-actions { display: flex; gap: 8px; align-items: center; }
     .clear-btn {
       background: #312b45; color: #fff; border: none; border-radius: 12px;
       padding: 10px 12px; font-weight: bold; cursor: pointer; font-size: 12px;
@@ -84,6 +84,7 @@
     .wa-btn {
       background: #22c55e; color: #0b2814; border: none; border-radius: 12px;
       padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 13px;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
     }
 
     .modal-bg {
@@ -107,10 +108,10 @@
 
   <main class="container">
     <div class="chips" id="chips">
-      <button class="chip active" data-cat="all">Semua</button>
-      <button class="chip" data-cat="Desain">Desain &amp; Konten</button>
-      <button class="chip" data-cat="Video">Dokumentasi &amp; Video</button>
-      <button class="chip" data-cat="Marketing">Digital Marketing</button>
+      <button class="chip active" data-cat="all" type="button">Semua</button>
+      <button class="chip" data-cat="Desain" type="button">Desain &amp; Konten</button>
+      <button class="chip" data-cat="Video" type="button">Dokumentasi &amp; Video</button>
+      <button class="chip" data-cat="Marketing" type="button">Digital Marketing</button>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -123,7 +124,7 @@
     </div>
     <div class="cart-actions">
       <button class="clear-btn" id="clearBtn" type="button">Reset</button>
-      <button class="wa-btn" id="waBtn" type="button">Pesan di WA</button>
+      <a class="wa-btn" id="waBtn" href="https://wa.me/6287777260406?text=Halo%20LUMERA%20(Kelompok%20NPD)%2C%20saya%20mau%20tanya%20info%20jasa." target="_blank" rel="noopener">Chat WA</a>
     </div>
   </div>
 
@@ -193,6 +194,22 @@
 
     const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 
+    function updateWaLink() {
+      const waBtn = document.getElementById("waBtn");
+      const items = services.filter(s => (cart[s.id] || 0) > 0);
+      if (items.length === 0) {
+        waBtn.href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("Halo LUMERA (Kelompok NPD), saya mau tanya info jasa.");
+        return;
+      }
+      const lines = items.map((s, i) => {
+        const q = cart[s.id];
+        return `${i + 1}. ${s.title} x${q} (${rupiah(s.price * q)})`;
+      });
+      const total = rupiah(items.reduce((sum, s) => sum + s.price * cart[s.id], 0));
+      const msg = `Halo LUMERA (Kelompok NPD), saya ingin konsultasi/order:\n${lines.join("\n")}\nEstimasi: ${total}`;
+      waBtn.href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(msg);
+    }
+
     function renderGrid() {
       const grid = document.getElementById("grid");
       const list = activeCat === "all" ? services : services.filter(s => s.cat === activeCat);
@@ -206,13 +223,13 @@
             <p>${s.desc}</p>
             <div class="price">${rupiah(s.price)}</div>
             <div class="row" onclick="event.stopPropagation()">
-              <button class="btn btn-soft" onclick="openModal(${s.id})">Detail</button>
+              <button class="btn btn-soft" type="button" onclick="openModal(${s.id})">Detail</button>
               ${qty > 0 ? `
-                <button class="qty-btn" onclick="changeQty(${s.id}, -1)">-</button>
+                <button class="qty-btn" type="button" onclick="changeQty(${s.id}, -1)">-</button>
                 <span class="qty-num">${qty}</span>
-                <button class="qty-btn" onclick="changeQty(${s.id}, 1)">+</button>
+                <button class="qty-btn" type="button" onclick="changeQty(${s.id}, 1)">+</button>
               ` : `
-                <button class="btn btn-primary" onclick="changeQty(${s.id}, 1)">+ Pilih</button>
+                <button class="btn btn-primary" type="button" onclick="changeQty(${s.id}, 1)">+ Pilih</button>
               `}
             </div>
           </div>
@@ -238,6 +255,7 @@
       }
       document.getElementById("cartCount").textContent = `${count} jasa dipilih`;
       document.getElementById("cartTotal").textContent = `Estimasi: ${rupiah(total)}`;
+      updateWaLink();
     }
 
     function openModal(id) {
@@ -276,21 +294,6 @@
         renderGrid();
       };
     });
-
-    document.getElementById("waBtn").onclick = () => {
-      const items = services.filter(s => (cart[s.id] || 0) > 0);
-      if (items.length === 0) {
-        alert("Tap '+ Pilih' dulu pada minimal 1 jasa.");
-        return;
-      }
-      const ringkasan = items.map((s, i) => {
-        const q = cart[s.id];
-        return `${i + 1}. ${s.title} x${q} (${rupiah(s.price * q)})`;
-      }).join("%0A");
-      const total = rupiah(items.reduce((sum, s) => sum + s.price * cart[s.id], 0));
-      const text = `Halo LUMERA (Kelompok NPD), saya mau pesan:%0A${ringkasan}%0AEstimasi: ${total}`;
-      window.open(`https://wa.me/6287777260406?text=${text}`, "_blank");
-    };
 
     renderGrid();
     updateCart();
